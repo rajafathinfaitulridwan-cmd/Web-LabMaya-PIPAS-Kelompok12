@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Lab Maya PIPAS – Biodiesel v2</title>
+  <link rel="stylesheet" href="/style.css"/>
+</head>
+<body>
+
+<!-- ══════════ LAYAR MASUK NAMA ══════════ -->
+<div id="welcome-screen" class="welcome-screen">
+  <div class="welcome-card">
+    <!-- Flask animasi kecil -->
+    <div class="wc-flask">
+      <svg viewBox="0 0 80 96" xmlns="http://www.w3.org/2000/svg" width="80" height="96">
+        <defs>
+          <radialGradient id="wcGrad" cx="40%" cy="40%" r="60%">
+            <stop offset="0%"   stop-color="#ff7c2a" stop-opacity="0.9"/>
+            <stop offset="100%" stop-color="#8B0000" stop-opacity="1"/>
+          </radialGradient>
+          <clipPath id="wcClip"><circle cx="40" cy="58" r="28"/></clipPath>
+        </defs>
+        <circle cx="40" cy="58" r="28" fill="url(#wcGrad)" stroke="rgba(255,255,255,0.15)" stroke-width="1.5"/>
+        <rect x="12" y="68" width="56" height="18" fill="#ffd700" fill-opacity="0.8" clip-path="url(#wcClip)"/>
+        <circle cx="30" cy="72" r="2.5" fill="rgba(255,255,255,0.4)">
+          <animate attributeName="cy" values="72;44;72" dur="2.4s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0.4;0;0.4" dur="2.4s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="46" cy="76" r="2" fill="rgba(255,255,255,0.3)">
+          <animate attributeName="cy" values="76;48;76" dur="1.9s" begin="0.7s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0.3;0;0.3" dur="1.9s" begin="0.7s" repeatCount="indefinite"/>
+        </circle>
+        <rect x="34" y="22" width="12" height="38" rx="5" fill="rgba(120,50,10,0.7)" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+        <rect x="30" y="84" width="20" height="4" rx="2" fill="#5a2d00"/>
+        <rect x="20" y="88" width="40" height="6" rx="3" fill="#5a2d00"/>
+      </svg>
+    </div>
+
+    <div class="wc-badge">🧪 Lab Maya PIPAS</div>
+    <h1 class="wc-title">Selamat Datang!</h1>
+    <p class="wc-sub">Laboratorium Virtual Pembuatan Biodiesel</p>
+
+    <form id="welcome-form" class="wc-form">
+      <label class="wc-label" for="wc-name-input">Masukkan nama kamu</label>
+      <div class="wc-input-wrap">
+        <span class="wc-input-icon">👤</span>
+        <input
+          type="text"
+          id="wc-name-input"
+          class="wc-input"
+          placeholder="cth: Budi Santoso"
+          maxlength="40"
+          autocomplete="off"
+          autofocus
+        />
+      </div>
+      <button type="submit" class="btn btn-primary wc-btn" id="wc-submit">
+        ▶ Masuk ke Lab
+      </button>
+    </form>
+
+    <p class="wc-footer">© 2026 Lab Maya PIPAS · SMK</p>
+  </div>
+</div>
+
+<!-- ══════════ NAVBAR ══════════ -->
+<nav class="navbar">
+  <div class="nav-brand">
+    <span class="nav-icon">🧪</span>
+    <span class="nav-title">Lab Maya <span class="accent">PIPAS</span></span>
+  </div>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="#beranda"   class="nav-link active">Beranda</a></li>
+    <li><a href="#materi"    class="nav-link">Materi</a></li>
+    <li><a href="#k3"        class="nav-link">K3</a></li>
+    <li><a href="#tahap1"    class="nav-link">Tahap 1</a></li>
+    <li><a href="#tahap2"    class="nav-link">Tahap 2</a></li>
+    <li><a href="#pemurnian" class="nav-link">Pemurnian</a></li>
+    <li><a href="#alat"      class="nav-link">Alat</a></li>
+    <li><a href="#kuis"      class="nav-link">Kuis</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger">☰</button>
+</nav>
+
+<!-- ══════════ HERO ══════════ -->
+<section id="beranda" class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-badge">🌿 Energi Terbarukan</div>
+    <!-- Sapaan nama — diisi JS -->
+    <div class="hero-greeting" id="hero-greeting" style="display:none">
+      <span id="hero-greeting-text"></span>
+    </div>
+    <h1 class="hero-title">Laboratorium Maya<br><span class="accent">Pembuatan Biodiesel</span></h1>
+    <p class="hero-sub">Pelajari proses transesterifikasi minyak nabati menjadi biodiesel melalui simulasi virtual yang interaktif dan menyenangkan.</p>
+    <div class="hero-btns">
+      <a href="#tahap1" class="btn btn-primary">▶ Mulai Simulasi</a>
+      <a href="#materi" class="btn btn-outline">📖 Pelajari Materi</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <!-- Flask bulat besar dengan stand — seperti screenshot -->
+    <div class="hero-flask-wrap">
+      <svg class="hero-flask-svg" viewBox="0 0 200 240" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="heroFlaskGrad" cx="40%" cy="40%" r="60%">
+            <stop offset="0%"   stop-color="#ff7c2a" stop-opacity="0.9"/>
+            <stop offset="60%"  stop-color="#cc2200" stop-opacity="0.95"/>
+            <stop offset="100%" stop-color="#7a0000" stop-opacity="1"/>
+          </radialGradient>
+          <radialGradient id="heroLiqGrad" cx="35%" cy="35%" r="65%">
+            <stop offset="0%"   stop-color="#ffd700" stop-opacity="0.95"/>
+            <stop offset="100%" stop-color="#b8860b" stop-opacity="1"/>
+          </radialGradient>
+          <clipPath id="heroFlaskClip">
+            <circle cx="100" cy="128" r="72"/>
+          </clipPath>
+          <!-- Glow filter -->
+          <filter id="heroGlow">
+            <feGaussianBlur stdDeviation="6" result="blur"/>
+            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+
+        <!-- Glow lingkaran luar -->
+        <circle cx="100" cy="128" r="78" fill="none" stroke="rgba(255,45,120,0.15)" stroke-width="12"/>
+
+        <!-- Flask body (lingkaran) -->
+        <circle cx="100" cy="128" r="72" fill="url(#heroFlaskGrad)" stroke="rgba(255,255,255,0.15)" stroke-width="2"/>
+
+        <!-- Cairan dalam flask -->
+        <rect x="28" y="156" width="144" height="44" fill="url(#heroLiqGrad)" clip-path="url(#heroFlaskClip)"/>
+
+        <!-- Highlight kiri atas -->
+        <ellipse cx="72" cy="96" rx="22" ry="14" fill="rgba(255,255,255,0.12)" transform="rotate(-20,72,96)"/>
+
+        <!-- Gelembung kecil -->
+        <circle cx="80"  cy="168" r="4" fill="rgba(255,255,255,0.3)"/>
+        <circle cx="112" cy="174" r="3" fill="rgba(255,255,255,0.2)"/>
+        <circle cx="95"  cy="162" r="2" fill="rgba(255,255,255,0.25)"/>
+
+        <!-- Leher flask -->
+        <rect x="88" y="44" width="24" height="62" rx="10" fill="rgba(140,60,20,0.8)" stroke="rgba(255,255,255,0.15)" stroke-width="1.5"/>
+
+        <!-- Stand (tiang coklat) -->
+        <rect x="97" y="200" width="6" height="30" rx="3" fill="#5a2d00"/>
+        <!-- Base stand -->
+        <rect x="70" y="228" width="60" height="8" rx="4" fill="#5a2d00"/>
+
+        <!-- Animasi gelembung naik -->
+        <circle cx="88" cy="170" r="3" fill="rgba(255,255,255,0.3)">
+          <animate attributeName="cy" values="170;110;170" dur="3s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0.3;0;0.3" dur="3s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="110" cy="175" r="2" fill="rgba(255,255,255,0.25)">
+          <animate attributeName="cy" values="175;115;175" dur="2.2s" begin="0.8s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0.25;0;0.25" dur="2.2s" begin="0.8s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="98" cy="168" r="2.5" fill="rgba(255,255,255,0.2)">
+          <animate attributeName="cy" values="168;108;168" dur="2.8s" begin="1.4s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0.2;0;0.2" dur="2.8s" begin="1.4s" repeatCount="indefinite"/>
+        </circle>
+      </svg>
+      <p class="hero-flask-label accent">Transesterifikasi</p>
+    </div>
+  </div>
+</section>
+
+<!-- STAT STRIP -->
+<div class="stat-strip">
+  <div class="stat-item"><span class="stat-num">2</span><span class="stat-label">Tahap Reaksi</span></div>
+  <div class="stat-item"><span class="stat-num">60°C</span><span class="stat-label">Suhu Optimal</span></div>
+  <div class="stat-item"><span class="stat-num">pH 7</span><span class="stat-label">Target Pencucian</span></div>
+  <div class="stat-item"><span class="stat-num">SNI 7182</span><span class="stat-label">Standar Biodiesel</span></div>
+</div>
+
+<!-- ══════════ MATERI ══════════ -->
+<section id="materi" class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-badge">📚 Materi</span>
+      <h2>Proses Pembuatan <span class="accent">Biodiesel</span></h2>
+      <p>Biodiesel dibuat melalui dua tahap reaksi kimia: Esterifikasi (Tahap 1) lalu Transesterifikasi (Tahap 2).</p>
+    </div>
+    <div class="materi-grid">
+      <div class="materi-card" data-aos>
+        <div class="materi-icon">🧴</div>
+        <h3>Bahan Baku</h3>
+        <ul class="process-list">
+          <li>🌴 Minyak sawit / jelantah / jarak pagar / kedelai</li>
+          <li>⚗️ Metanol (CH₃OH) — alkohol reaktan utama</li>
+          <li>🧂 Katalis asam (H₂SO₄) — Tahap 1 Esterifikasi</li>
+          <li>🧂 Katalis basa KOH/NaOH — Tahap 2 Transesterifikasi</li>
+        </ul>
+      </div>
+      <div class="materi-card" data-aos>
+        <div class="materi-icon">⚗️</div>
+        <h3>Tahap 1 — Esterifikasi</h3>
+        <p>Mengurangi kadar <strong>Asam Lemak Bebas (FFA)</strong> pada minyak jelantah menggunakan katalis asam + metanol sebelum transesterifikasi.</p>
+        <div class="formula-box">FFA + CH₃OH <span class="arrow">→<sup>H₂SO₄</sup></span> FAME + H₂O</div>
+      </div>
+      <div class="materi-card" data-aos>
+        <div class="materi-icon">🔄</div>
+        <h3>Tahap 2 — Transesterifikasi</h3>
+        <p>Mengubah trigliserida minyak menjadi <strong>biodiesel (FAME)</strong> dan gliserol menggunakan katalis basa KOH + metanol pada 60°C selama 1–2 jam.</p>
+        <div class="formula-box">Trigliserida + 3CH₃OH <span class="arrow">→<sup>KOH</sup></span> 3 FAME + Gliserol</div>
+      </div>
+      <div class="materi-card" data-aos>
+        <div class="materi-icon">✅</div>
+        <h3>Pemurnian Biodiesel</h3>
+        <ul class="process-list">
+          <li>💧 Cuci dengan air hangat 50°C hingga pH 7</li>
+          <li>🔥 Keringkan pada 100–130°C untuk hilangkan air</li>
+          <li>🧪 Saring untuk hilangkan partikel kotoran</li>
+          <li>📋 Uji sesuai SNI 7182</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Alur reaksi -->
+    <div class="reaction-diagram">
+      <div class="rd-step"><div class="rd-icon" style="background:#92400e">♻️</div><div class="rd-text"><strong>Minyak Jelantah</strong><br>FFA Tinggi</div></div>
+      <div class="rd-arrow">→</div>
+      <div class="rd-step"><div class="rd-icon" style="background:#7c3aed">⚗️</div><div class="rd-text"><strong>Esterifikasi</strong><br>Tahap 1</div></div>
+      <div class="rd-arrow">→</div>
+      <div class="rd-step"><div class="rd-icon" style="background:#0e7490">🔄</div><div class="rd-text"><strong>Transesterifikasi</strong><br>Tahap 2</div></div>
+      <div class="rd-arrow">→</div>
+      <div class="rd-step product"><div class="rd-icon" style="background:#fbbf24">⛽</div><div class="rd-text"><strong>Biodiesel</strong><br>FAME</div></div>
+      <div class="rd-plus">+</div>
+      <div class="rd-step product"><div class="rd-icon" style="background:#a78bfa">🫧</div><div class="rd-text"><strong>Gliserol</strong><br>Samping</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ K3 ══════════ -->
+<section id="k3" class="section section-dark">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-badge">⚠️ K3</span>
+      <h2>Keselamatan &amp; Kesehatan Kerja</h2>
+      <p>Metanol beracun &amp; mudah terbakar. KOH korosif kuat. Wajib APD sebelum memulai.</p>
+    </div>
+    <div class="apd-strip">
+      <div class="apd-item"><span class="apd-emoji">🥽</span><span class="apd-name">Kacamata<br>Pelindung</span></div>
+      <div class="apd-item"><span class="apd-emoji">🧤</span><span class="apd-name">Sarung Tangan<br>Nitrile</span></div>
+      <div class="apd-item"><span class="apd-emoji">🥼</span><span class="apd-name">Jas<br>Lab</span></div>
+      <div class="apd-item"><span class="apd-emoji">👟</span><span class="apd-name">Sepatu<br>Tertutup</span></div>
+      <div class="apd-item"><span class="apd-emoji">😷</span><span class="apd-name">Masker<br>Kimia</span></div>
+      <div class="apd-item"><span class="apd-emoji">👩‍⚕️</span><span class="apd-name">Rambut<br>Terikat</span></div>
+    </div>
+    <div class="k3-grid">
+      <div class="k3-card danger" data-aos>
+        <div class="k3-header"><div class="k3-icon">☠️</div><div><div class="k3-title">Metanol (CH₃OH)</div><div class="k3-sub">Sangat Berbahaya</div></div></div>
+        <ul class="k3-list">
+          <li>Beracun jika terhirup/tertelan/kontak kulit — dapat menyebabkan kebutaan</li>
+          <li>Titik nyala 11°C — jauhkan dari api dan panas</li>
+          <li>Jika terkena kulit: bilas air mengalir ≥15 menit</li>
+          <li>Jangan gunakan wadah plastik yang bereaksi dengan metanol</li>
+        </ul>
+      </div>
+      <div class="k3-card warn" data-aos>
+        <div class="k3-header"><div class="k3-icon">🧪</div><div><div class="k3-title">KOH / H₂SO₄</div><div class="k3-sub">Korosif Kuat</div></div></div>
+        <ul class="k3-list">
+          <li>KOH dan H₂SO₄ sangat korosif — membakar kulit dan mata seketika</li>
+          <li>Reaksi KOH + metanol bersifat eksotermis — aduk perlahan</li>
+          <li>Jika terkena mata: bilas 15–20 menit, cari bantuan medis</li>
+          <li>Simpan terpisah, beri label jelas pada semua wadah</li>
+        </ul>
+      </div>
+      <div class="k3-card info" data-aos>
+        <div class="k3-header"><div class="k3-icon">🔥</div><div><div class="k3-title">Kebakaran &amp; Panas</div><div class="k3-sub">Risiko Tinggi</div></div></div>
+        <ul class="k3-list">
+          <li>Gunakan hot plate / water bath — JANGAN kompor api langsung</li>
+          <li>Pastikan APAR tersedia di dekat meja kerja</li>
+          <li>Jangan memanaskan metanol langsung tanpa kondensor</li>
+          <li>Periksa selang dan sambungan alat sebelum menyalakan pemanas</li>
+        </ul>
+      </div>
+      <div class="k3-card ok" data-aos>
+        <div class="k3-header"><div class="k3-icon">✅</div><div><div class="k3-title">Prosedur Aman</div><div class="k3-sub">Wajib Dipatuhi</div></div></div>
+        <ul class="k3-list">
+          <li>Selalu bekerja di lemari asam (fume hood)</li>
+          <li>Dilarang makan, minum, merokok di laboratorium</li>
+          <li>Tidak boleh dilakukan dekat anak-anak atau hewan</li>
+          <li>Cuci tangan dengan sabun setelah selesai bekerja</li>
+          <li>Buang limbah kimia sesuai prosedur pengelolaan limbah B3</li>
+        </ul>
+      </div>
+    </div>
+    <div class="emergency-banner">
+      <div class="emergency-icon">🚨</div>
+      <div class="emergency-body">
+        <h4>Prosedur Darurat</h4>
+        <ul>
+          <li><strong>Kebakaran:</strong> Aktifkan alarm, gunakan APAR tipe CO₂, evakuasi ruangan.</li>
+          <li><strong>Tumpahan bahan kimia:</strong> Isolasi area, gunakan absorben, buang sesuai SOP B3.</li>
+          <li><strong>Kontak kimia:</strong> Lepas pakaian terkontaminasi, bilas kulit/mata ≥15 menit.</li>
+          <li><strong>Darurat:</strong> Hubungi pengawas lab / 119 (ambulans nasional).</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ SIMULASI TAHAP 1 — ESTERIFIKASI ══════════ -->
+<section id="tahap1" class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-badge">🔬 Simulasi Tahap 1</span>
+      <h2>Esterifikasi <span class="accent">Tahap 1</span></h2>
+      <p>Menurunkan kadar Asam Lemak Bebas (FFA) minyak jelantah menggunakan katalis asam (H₂SO₄) + metanol sebelum transesterifikasi.</p>
+    </div>
+
+    <!-- Prosedur Tahap 1 -->
+    <div class="prosedur-strip">
+      <div class="ps-step"><span class="ps-num">1</span><span>Saring &amp; panaskan minyak jelantah</span></div>
+      <div class="ps-arr">→</div>
+      <div class="ps-step"><span class="ps-num">2</span><span>Campur metanol + H₂SO₄</span></div>
+      <div class="ps-arr">→</div>
+      <div class="ps-step"><span class="ps-num">3</span><span>Reaksi 55–65°C, diaduk</span></div>
+      <div class="ps-arr">→</div>
+      <div class="ps-step"><span class="ps-num">4</span><span>Hasil siap Tahap 2</span></div>
+    </div>
+
+    <div class="sim-layout">
+      <!-- Panel kiri: input -->
+      <div class="sim-panel">
+        <h3 class="sim-panel-title">⚙️ Parameter Esterifikasi</h3>
+        <div class="sim-field">
+          <label>Volume Minyak Jelantah (mL)</label>
+          <input type="range" id="t1-oil" min="50" max="500" value="100" step="10"/>
+          <span class="sim-val" id="t1-oil-val">100 mL</span>
+        </div>
+        <div class="sim-field">
+          <label>Jenis Minyak</label>
+          <select id="t1-oil-type" class="sim-select">
+            <option value="jelantah" selected>♻️ Minyak Jelantah (UCO)</option>
+            <option value="sawit">🌴 Minyak Sawit</option>
+            <option value="jarak">🌿 Minyak Jarak Pagar</option>
+            <option value="kedelai">🌱 Minyak Kedelai</option>
+          </select>
+        </div>
+        <div class="sim-field">
+          <label>Rasio Metanol (%)</label>
+          <input type="range" id="t1-methanol" min="5" max="30" value="10" step="1"/>
+          <span class="sim-val" id="t1-methanol-val">10%</span>
+        </div>
+        <div class="sim-field">
+          <label>Jumlah H₂SO₄ (%)</label>
+          <input type="range" id="t1-acid" min="0.5" max="3" value="1" step="0.1"/>
+          <span class="sim-val" id="t1-acid-val">1.0%</span>
+        </div>
+        <div class="sim-field">
+          <label>Suhu Reaksi (°C) — optimal 60°C</label>
+          <input type="range" id="t1-temp" min="40" max="100" value="60" step="1"/>
+          <span class="sim-val" id="t1-temp-val">60°C</span>
+        </div>
+        <div class="sim-info-box">
+          <p>⚗️ Alat: Beaker Glass · Gelas Ukur · Magnetic Stirrer · Hot Plate · Termometer</p>
+        </div>
+        <button class="btn btn-primary btn-full" id="t1-run-btn">▶ Jalankan Esterifikasi</button>
+        <button class="btn btn-outline btn-full" id="t1-reset-btn" style="margin-top:10px">↺ Reset</button>
+      </div>
+
+      <!-- Panel tengah: LAB VISUAL TAHAP 1 (diagram realistis) -->
+      <div class="sim-reactor lab-scene" id="t1-lab-scene">
+        <div class="lab-phase-label" id="t1-label">⚗️ Siap — Esterifikasi Tahap 1</div>
+
+        <div class="labdiag-wrap">
+          <svg id="t1-labdiag-svg" class="labdiag-svg" viewBox="0 0 420 300" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="t1LiqGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%"   stop-color="#ffd700" stop-opacity="0.9"/>
+                <stop offset="100%" stop-color="#8B6914" stop-opacity="0.95"/>
+              </linearGradient>
+              <linearGradient id="t1MethGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%"   stop-color="#b0d8ff" stop-opacity="0.8"/>
+                <stop offset="100%" stop-color="#4488cc" stop-opacity="0.9"/>
+              </linearGradient>
+              <clipPath id="t1BeakerClip">
+                <path d="M68 55 L60 220 Q60 240 108 240 Q156 240 148 220 L140 55 Z"/>
+              </clipPath>
+              <clipPath id="t1GukurClip">
+                <path d="M262 70 L256 220 Q256 234 278 234 Q300 234 294 220 L288 70 Z"/>
+              </clipPath>
+            </defs>
+
+            <!-- Meja lab -->
+            <rect x="0" y="258" width="420" height="8" rx="3" fill="#2e1f4a"/>
+            <rect x="0" y="262" width="420" height="38" rx="2" fill="#1a1030" opacity="0.5"/>
+
+            <!-- ══ STAND KIRI ══ -->
+            <rect x="38" y="30" width="7" height="230" rx="3.5" fill="#c0c0c0" stroke="#999" stroke-width="1"/>
+            <rect x="20" y="254" width="44" height="8" rx="3" fill="#b0b0b0" stroke="#999" stroke-width="1"/>
+
+            <!-- ══ CROSSBAR ══ -->
+            <rect x="38" y="34" width="160" height="5" rx="2.5" fill="#b0b0b0" stroke="#999" stroke-width="1"/>
+
+            <!-- ══ HOT PLATE / MAGNETIC STIRRER ══ -->
+            <!-- Body hot plate -->
+            <rect x="52" y="218" width="112" height="40" rx="8" fill="#2a2a3a" stroke="#555" stroke-width="2"/>
+            <!-- Surface -->
+            <rect id="t1-hp-surf-diag" x="56" y="220" width="104" height="26" rx="6" fill="#1e1e28" stroke="#333" stroke-width="1"/>
+            <!-- Heat glow -->
+            <rect id="t1-hp-glow" x="58" y="234" width="100" height="10" rx="5" fill="#ff4400" fill-opacity="0"/>
+            <!-- Spin indicator -->
+            <ellipse id="t1-hp-ring" cx="108" cy="233" rx="18" ry="6" fill="none" stroke="rgba(255,45,120,0.3)" stroke-width="2" stroke-dasharray="4,4"/>
+            <!-- Knobs -->
+            <circle cx="72"  cy="244" r="5" fill="#666" stroke="#888" stroke-width="1"/>
+            <circle cx="144" cy="244" r="5" fill="#666" stroke="#888" stroke-width="1"/>
+            <!-- LED -->
+            <circle id="t1-led-diag" cx="156" cy="224" r="4" fill="#333"/>
+            <text x="108" y="257" text-anchor="middle" font-size="8" fill="#9a86b8" font-family="Segoe UI,sans-serif">Magnetic Stirrer + Hot Plate</text>
+
+            <!-- ══ BEAKER GLASS (di atas hot plate) ══ -->
+            <!-- Badan beaker -->
+            <path d="M68 55 L60 220 Q60 240 108 240 Q156 240 148 220 L140 55 Z"
+                  fill="rgba(180,220,255,0.08)" stroke="#7ab" stroke-width="2"/>
+            <!-- Bibir / spout beaker -->
+            <path d="M68 55 L62 44" stroke="#7ab" stroke-width="2" stroke-linecap="round"/>
+            <!-- Skala beaker -->
+            <line x1="66" y1="90"  x2="76" y2="90"  stroke="#7ab" stroke-width="1" opacity="0.5"/>
+            <line x1="64" y1="130" x2="74" y2="130" stroke="#7ab" stroke-width="1" opacity="0.5"/>
+            <line x1="62" y1="170" x2="72" y2="170" stroke="#7ab" stroke-width="1" opacity="0.5"/>
+            <line x1="60" y1="210" x2="70" y2="210" stroke="#7ab" stroke-width="1" opacity="0.5"/>
+            <!-- Cairan minyak dalam beaker -->
+            <rect id="t1-beaker-liq-diag" x="60" y="240" width="88" height="0"
+                  fill="url(#t1LiqGrad)" clip-path="url(#t1BeakerClip)"/>
+            <!-- Gelembung beaker -->
+            <g id="t1-bub-diag"></g>
+            <!-- Stirrer bar -->
+            <rect id="t1-stir-diag" x="88" y="232" width="40" height="6" rx="3" fill="#ff2d78" opacity="0.9"/>
+            <!-- Label beaker -->
+            <text x="104" y="47" text-anchor="middle" font-size="8.5" fill="#9a86b8" font-family="Segoe UI,sans-serif">Beaker Glass</text>
+
+            <!-- ══ KLEM TERMOMETER KE STAND ══ -->
+            <rect x="34" y="145" width="16" height="10" rx="3" fill="#666" stroke="#aaa" stroke-width="1"/>
+            <line x1="50" y1="150" x2="80" y2="150" stroke="#aaa" stroke-width="1.5"/>
+
+            <!-- ══ TERMOMETER ══ -->
+            <rect x="76" y="80" width="10" height="140" rx="5"
+                  fill="rgba(200,230,255,0.12)" stroke="#7ab" stroke-width="1.5"/>
+            <!-- Skala termometer -->
+            <line x1="79" y1="100" x2="83" y2="100" stroke="#7ab" stroke-width="1" opacity="0.5"/>
+            <line x1="79" y1="120" x2="83" y2="120" stroke="#7ab" stroke-width="1" opacity="0.5"/>
+            <line x1="79" y1="140" x2="83" y2="140" stroke="#7ab" stroke-width="1" opacity="0.5"/>
+            <line x1="79" y1="160" x2="83" y2="160" stroke="#7ab" stroke-width="1" opacity="0.5"/>
+            <line x1="79" y1="180" x2="83" y2="180" stroke="#7ab" stroke-width="1" opacity="0.5"/>
+            <!-- Mercury -->
+            <rect id="t1-mercury-diag" x="79.5" y="208" width="3" height="6" rx="1.5" fill="#ff3b30"/>
+            <!-- Bulb -->
+            <circle cx="81" cy="218" r="6" fill="#ff3b30"/>
+            <!-- Thermometer label -->
+            <text x="81" y="74" text-anchor="middle" font-size="8" fill="#9a86b8" font-family="Segoe UI,sans-serif">Thermo</text>
+
+            <!-- ══ GELAS UKUR (kanan) ══ -->
+            <path d="M262 70 L256 220 Q256 234 278 234 Q300 234 294 220 L288 70 Z"
+                  fill="rgba(180,230,255,0.08)" stroke="#7ab" stroke-width="1.5"/>
+            <!-- Skala gelas ukur -->
+            <line x1="260" y1="100" x2="268" y2="100" stroke="#7ab" stroke-width="1" opacity="0.4"/>
+            <line x1="259" y1="140" x2="267" y2="140" stroke="#7ab" stroke-width="1" opacity="0.4"/>
+            <line x1="258" y1="180" x2="266" y2="180" stroke="#7ab" stroke-width="1" opacity="0.4"/>
+            <!-- Cairan metanol -->
+            <rect id="t1-gukur-liq-diag" x="256" y="234" width="38" height="0"
+                  fill="url(#t1MethGrad)" clip-path="url(#t1GukurClip)"/>
+            <text x="275" y="63" text-anchor="middle" font-size="8.5" fill="#9a86b8" font-family="Segoe UI,sans-serif">Gelas Ukur</text>
+            <text x="275" y="74" text-anchor="middle" font-size="7.5" fill="#4fc3f7" font-family="Segoe UI,sans-serif">(Metanol+H₂SO₄)</text>
+
+            <!-- Panah tuang: gelas ukur → beaker -->
+            <path id="t1-pour-arrow" d="M256 160 Q200 150 150 180"
+                  fill="none" stroke="rgba(0,229,255,0.0)" stroke-width="2.5"
+                  stroke-dasharray="6,4" stroke-linecap="round" marker-end="url(#arrowHead)"/>
+            <defs>
+              <marker id="arrowHead" markerWidth="8" markerHeight="8" refX="4" refY="3" orient="auto">
+                <path d="M0,0 L0,6 L8,3 Z" fill="rgba(0,229,255,0.7)"/>
+              </marker>
+            </defs>
+
+            <!-- ══ STEAM dari beaker ══ -->
+            <g id="t1-steam-diag" opacity="0">
+              <ellipse cx="96" cy="50" rx="5" ry="7" fill="rgba(255,255,255,0.18)">
+                <animateTransform attributeName="transform" type="translate" values="0,0;-5,-15" dur="1.6s" repeatCount="indefinite"/>
+                <animate attributeName="opacity" values="0.5;0" dur="1.6s" repeatCount="indefinite"/>
+              </ellipse>
+              <ellipse cx="112" cy="47" rx="4" ry="6" fill="rgba(255,255,255,0.14)">
+                <animateTransform attributeName="transform" type="translate" values="0,0;5,-13" dur="2s" begin="0.6s" repeatCount="indefinite"/>
+                <animate attributeName="opacity" values="0.4;0" dur="2s" begin="0.6s" repeatCount="indefinite"/>
+              </ellipse>
+            </g>
+
+            <!-- ══ LABEL DIAGRAM ══ -->
+            <g font-family="Segoe UI,sans-serif" font-size="9" fill="#9a86b8">
+              <line x1="38" y1="90"  x2="12" y2="90"  stroke="#9a86b8" stroke-width="0.8" opacity="0.5"/>
+              <text x="2" y="93">Stand</text>
+              <line x1="38" y1="150" x2="6" y2="150" stroke="#9a86b8" stroke-width="0.8" opacity="0.5"/>
+              <text x="0" y="143">Termo-</text>
+              <text x="0" y="154">meter</text>
+            </g>
+
+            <!-- ══ SUHU BADGE ══ -->
+            <rect x="314" y="100" width="90" height="52" rx="8"
+                  fill="rgba(255,124,42,0.1)" stroke="rgba(255,124,42,0.35)" stroke-width="1.2"/>
+            <text x="359" y="118" text-anchor="middle" font-size="8.5" fill="#9a86b8" font-family="Segoe UI,sans-serif">Suhu Reaksi</text>
+            <text id="t1-temp-diag" x="359" y="138" text-anchor="middle" font-size="18" font-weight="800" fill="#ff7c2a" font-family="Segoe UI,sans-serif">– °C</text>
+            <text x="359" y="148" text-anchor="middle" font-size="7.5" fill="#9a86b8" font-family="Segoe UI,sans-serif">optimal 60°C</text>
+
+            <!-- FFA badge -->
+            <rect x="314" y="165" width="90" height="52" rx="8"
+                  fill="rgba(0,229,255,0.07)" stroke="rgba(0,229,255,0.25)" stroke-width="1.2"/>
+            <text x="359" y="183" text-anchor="middle" font-size="8.5" fill="#9a86b8" font-family="Segoe UI,sans-serif">FFA sisa</text>
+            <text id="t1-ffa-diag" x="359" y="203" text-anchor="middle" font-size="18" font-weight="800" fill="#00e5ff" font-family="Segoe UI,sans-serif">–%</text>
+            <text x="359" y="213" text-anchor="middle" font-size="7.5" fill="#9a86b8" font-family="Segoe UI,sans-serif">target &lt; 2%</text>
+          </svg>
+
+          <div class="labdiag-legend">
+            <span class="ld-leg"><span class="ld-dot" style="background:#ffd700"></span>Minyak/FFA</span>
+            <span class="ld-leg"><span class="ld-dot" style="background:#4fc3f7"></span>Metanol+H₂SO₄</span>
+            <span class="ld-leg"><span class="ld-dot" style="background:#ff2d78"></span>Stirrer Bar</span>
+            <span class="ld-leg"><span class="ld-dot" style="background:#ff3b30"></span>Termometer</span>
+          </div>
+        </div>
+
+        <!-- Hidden dummy IDs lama agar JS lama tidak error -->
+        <div style="display:none">
+          <div id="t1-beaker-liquid"></div>
+          <div id="t1-beaker-bubbles"></div>
+          <div id="t1-stirrer"></div>
+          <div id="t1-hp-spin"></div>
+          <div id="t1-hp-led"></div>
+          <div id="t1-hp-surface"></div>
+          <div id="t1-steam"></div>
+          <div id="t1-thermo-fill"></div>
+          <span id="t1-thermo-val"></span>
+          <div id="t1-gukur-liq"></div>
+          <div id="t1-temp-badge"></div>
+        </div>
+
+        <!-- Progress -->
+        <div class="reactor-info" style="margin-top:12px;width:100%">
+          <div class="progress-wrap">
+            <label>Progress Esterifikasi</label>
+            <div class="progress-bar-bg"><div class="progress-bar-fill" id="t1-progress"></div></div>
+            <span id="t1-progress-pct">0%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel kanan: hasil -->
+      <div class="sim-panel">
+        <h3 class="sim-panel-title">📊 Hasil Esterifikasi</h3>
+        <div id="t1-results" class="sim-results-idle">
+          <p class="sim-hint">Jalankan esterifikasi untuk melihat hasil.</p>
+        </div>
+        <div class="t1-to-t2-info" id="t1-to-t2" style="display:none">
+          <div class="t1t2-badge">🔗 Lanjutkan ke Tahap 2</div>
+          <p>Gunakan nilai di bawah sebagai input Simulasi Tahap 2 ↓</p>
+          <div class="t1t2-val" id="t1t2-vol-display"></div>
+          <div class="t1t2-val" id="t1t2-ffa-display"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ SIMULASI TAHAP 2 — TRANSESTERIFIKASI ══════════ -->
+<section id="tahap2" class="section section-dark">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-badge">🔬 Simulasi Tahap 2</span>
+      <h2>Transesterifikasi <span class="accent">Tahap 2</span></h2>
+      <p>Mengubah trigliserida minyak menjadi biodiesel (FAME) dan gliserol menggunakan KOH + metanol pada suhu 60°C selama 1–2 jam.</p>
+    </div>
+
+    <!-- Prosedur Tahap 2 -->
+    <div class="prosedur-strip">
+      <div class="ps-step"><span class="ps-num">1</span><span>Siapkan hasil Tahap 1</span></div>
+      <div class="ps-arr">→</div>
+      <div class="ps-step"><span class="ps-num">2</span><span>Campur metanol + KOH</span></div>
+      <div class="ps-arr">→</div>
+      <div class="ps-step"><span class="ps-num">3</span><span>Reaksi 60°C / 1 jam</span></div>
+      <div class="ps-arr">→</div>
+      <div class="ps-step"><span class="ps-num">4</span><span>Pisah gliserol di corong</span></div>
+    </div>
+
+    <!-- Banner info sambungan tahap 1 -->
+    <div class="stage2-info-banner">
+      <div class="s2-info-icon">ℹ️</div>
+      <div class="s2-info-body">
+        <strong>Mengapa Perlu Tahap 1 dulu?</strong>
+        <p>Minyak jelantah memiliki kadar Asam Lemak Bebas (FFA) tinggi. Jika langsung di-transesterifikasi, FFA bereaksi dengan KOH membentuk sabun (saponifikasi) sehingga yield biodiesel turun drastis. Tahap 1 Esterifikasi menurunkan FFA terlebih dahulu.</p>
+      </div>
+    </div>
+
+    <div class="sim-layout">
+      <!-- Panel kiri: input tahap 2 -->
+      <div class="sim-panel">
+        <h3 class="sim-panel-title">⚙️ Parameter Transesterifikasi</h3>
+        <div class="sim-field">
+          <label>Volume Minyak dari Tahap 1 (mL)</label>
+          <input type="number" id="t2-oil-vol" class="sim-input-num" min="10" max="500" value="95" placeholder="dari Tahap 1"/>
+        </div>
+        <div class="sim-field">
+          <label>Rasio Metanol (%) — optimal 20%</label>
+          <input type="range" id="t2-methanol" min="10" max="80" value="20" step="1"/>
+          <span class="sim-val" id="t2-methanol-val">20%</span>
+        </div>
+        <div class="sim-field">
+          <label>Jumlah Katalis KOH (%)</label>
+          <input type="range" id="t2-koh" min="0.5" max="2" value="1" step="0.1"/>
+          <span class="sim-val" id="t2-koh-val">1.0%</span>
+        </div>
+        <div class="sim-field">
+          <label>Suhu Reaksi (°C) — optimal 60°C</label>
+          <input type="range" id="t2-temp" min="40" max="100" value="60" step="1"/>
+          <span class="sim-val" id="t2-temp-val">60°C</span>
+        </div>
+        <div class="sim-field">
+          <label>Waktu Reaksi (menit)</label>
+          <input type="range" id="t2-time" min="30" max="120" value="60" step="5"/>
+          <span class="sim-val" id="t2-time-val">60 mnt</span>
+        </div>
+        <div class="sim-info-box">
+          <p>⚗️ Alat: Labu Leher Tiga · Termometer · Water Bath · Magnetic Stirrer · Kondensor · Corong Pisah</p>
+        </div>
+        <!-- Link dari tahap 1 -->
+        <div class="s2-prev-result">
+          <span class="s2-prev-label">Status Tahap 1</span>
+          <span class="s2-prev-value" id="t2-prev-val">Belum dijalankan</span>
+        </div>
+        <button class="btn btn-primary btn-full" id="t2-run-btn">▶ Jalankan Transesterifikasi</button>
+        <button class="btn btn-outline btn-full" id="t2-reset-btn" style="margin-top:10px">↺ Reset</button>
+      </div>
+
+      <!-- Panel tengah: lab visual tahap 2 -->
+      <div class="sim-reactor lab-scene" id="t2-lab-scene">
+        <div class="lab-phase-label" id="t2-label">🔄 Siap — Transesterifikasi Tahap 2</div>
+
+        <!-- VISUALISASI LAB REALISTIS (seperti gambar diagram) -->
+        <div class="labdiag-wrap">
+          <svg id="labdiag-svg" class="labdiag-svg" viewBox="0 0 500 340" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <!-- Gradien oil bath -->
+              <linearGradient id="oilbathGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#2a1800" stop-opacity="0.9"/>
+                <stop offset="100%" stop-color="#1a0d00" stop-opacity="1"/>
+              </linearGradient>
+              <!-- Gradien cairan flask -->
+              <linearGradient id="flaskLiqGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#ffd700" stop-opacity="0.85"/>
+                <stop offset="100%" stop-color="#b8860b" stop-opacity="0.95"/>
+              </linearGradient>
+              <!-- Gradien kondensor air -->
+              <linearGradient id="condWaterGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#4fc3f7" stop-opacity="0.7"/>
+                <stop offset="100%" stop-color="#0288d1" stop-opacity="0.9"/>
+              </linearGradient>
+              <!-- Clip flask bulat -->
+              <clipPath id="flaskRoundClip">
+                <circle cx="230" cy="218" r="62"/>
+              </clipPath>
+              <!-- Clip oil bath -->
+              <clipPath id="oilBathClip">
+                <rect x="122" y="254" width="216" height="54" rx="4"/>
+              </clipPath>
+            </defs>
+
+            <!-- ══ BACKGROUND MEJA ══ -->
+            <rect x="0" y="300" width="500" height="40" rx="4" fill="#1a1030" opacity="0.6"/>
+            <rect x="0" y="296" width="500" height="6" rx="2" fill="#2e1f4a"/>
+
+            <!-- ══ STAND KIRI (tiang vertikal) ══ -->
+            <rect x="88" y="30" width="8" height="268" rx="4" fill="#c0c0c0" stroke="#999" stroke-width="1"/>
+            <!-- Base stand kiri -->
+            <rect x="62" y="290" width="60" height="10" rx="3" fill="#b0b0b0" stroke="#999" stroke-width="1"/>
+
+            <!-- ══ STAND KANAN ══ -->
+            <rect x="404" y="30" width="8" height="268" rx="4" fill="#c0c0c0" stroke="#999" stroke-width="1"/>
+            <rect x="378" y="290" width="60" height="10" rx="3" fill="#b0b0b0" stroke="#999" stroke-width="1"/>
+
+            <!-- ══ CROSSBAR (batang horizontal atas) ══ -->
+            <rect x="88" y="38" width="324" height="6" rx="3" fill="#b0b0b0" stroke="#999" stroke-width="1"/>
+
+            <!-- ══ STIRRER MOTOR (atas kiri) ══ -->
+            <rect x="58" y="30" width="40" height="22" rx="5" fill="#444" stroke="#888" stroke-width="1.5"/>
+            <rect x="68" y="36" width="20" height="10" rx="2" fill="#222"/>
+            <!-- Stirrer shaft turun ke flask -->
+            <line x1="92" y1="52" x2="92" y2="150" stroke="#aaa" stroke-width="2.5" stroke-dasharray="4,3"/>
+            <!-- Clamp stirrer ke stand -->
+            <rect x="84" y="144" width="16" height="12" rx="3" fill="#666" stroke="#aaa" stroke-width="1"/>
+            <!-- Stirrer rod masuk ke flask -->
+            <line id="ld-stirrer-rod" x1="92" y1="156" x2="230" y2="175" stroke="#aaa" stroke-width="2" opacity="0.7"/>
+
+            <!-- ══ KLEM DAN CLAMP (ke stand kiri) ══ -->
+            <rect x="84" y="192" width="16" height="12" rx="3" fill="#666" stroke="#aaa" stroke-width="1"/>
+            <line x1="100" y1="198" x2="168" y2="198" stroke="#aaa" stroke-width="2"/>
+
+            <!-- ══ TERMOMETER (menempel stand kiri) ══ -->
+            <!-- Termometer body -->
+            <rect x="160" y="130" width="10" height="90" rx="5" fill="rgba(200,230,255,0.15)" stroke="#7ab" stroke-width="1.5"/>
+            <!-- Termometer skala -->
+            <line x1="163" y1="150" x2="167" y2="150" stroke="#7ab" stroke-width="1" opacity="0.6"/>
+            <line x1="163" y1="165" x2="167" y2="165" stroke="#7ab" stroke-width="1" opacity="0.6"/>
+            <line x1="163" y1="180" x2="167" y2="180" stroke="#7ab" stroke-width="1" opacity="0.6"/>
+            <line x1="163" y1="195" x2="167" y2="195" stroke="#7ab" stroke-width="1" opacity="0.6"/>
+            <!-- Mercury -->
+            <rect id="ld-thermo-mercury" x="163.5" y="208" width="3" height="6" rx="1.5" fill="#ff3b30"/>
+            <!-- Bulb -->
+            <circle cx="165" cy="218" r="5" fill="#ff3b30"/>
+            <!-- Klem termometer -->
+            <rect x="156" y="192" width="18" height="10" rx="3" fill="#666" stroke="#aaa" stroke-width="1"/>
+
+            <!-- ══ OIL BATH (bak pemanas) ══ -->
+            <!-- Badan oil bath -->
+            <rect x="122" y="254" width="216" height="54" rx="4" fill="#2a2a3a" stroke="#555" stroke-width="2"/>
+            <!-- Cairan oil bath -->
+            <rect id="ld-oilbath-liquid" x="124" y="285" width="212" height="21" rx="2" fill="url(#oilbathGrad)" clip-path="url(#oilBathClip)"/>
+            <!-- Panas / glowing bottom -->
+            <rect id="ld-oilbath-heat" x="124" y="295" width="212" height="11" rx="2" fill="#ff4400" fill-opacity="0" />
+            <!-- Outlet bawah -->
+            <rect x="218" y="308" width="24" height="12" rx="2" fill="#444" stroke="#666" stroke-width="1"/>
+            <path d="M230 320 L224 336 L236 336 Z" fill="#888"/>
+            <!-- Legs oil bath -->
+            <rect x="136" y="308" width="8" height="16" rx="2" fill="#444"/>
+            <rect x="316" y="308" width="8" height="16" rx="2" fill="#444"/>
+
+            <!-- ══ FLASK BULAT (labu didih) ══ -->
+            <!-- Badan flask (lingkaran) -->
+            <circle cx="230" cy="218" r="62" fill="rgba(180,220,255,0.08)" stroke="#7ab" stroke-width="2"/>
+            <!-- Cairan dalam flask -->
+            <rect id="ld-flask-liquid" x="168" y="248" width="124" height="32" fill="url(#flaskLiqGrad)" clip-path="url(#flaskRoundClip)"/>
+            <!-- Gelembung dalam flask -->
+            <g id="ld-bubbles"></g>
+            <!-- Stirrer bar di dalam flask -->
+            <rect id="ld-stirrer-bar" x="210" y="274" width="40" height="6" rx="3" fill="#ff2d78" opacity="0.9"/>
+            <!-- Leher flask (ke atas) -->
+            <rect x="222" y="140" width="16" height="60" rx="6" fill="rgba(180,220,255,0.12)" stroke="#7ab" stroke-width="1.8"/>
+            <!-- Bibir flask -->
+            <rect x="218" y="134" width="24" height="10" rx="5" fill="rgba(180,220,255,0.15)" stroke="#7ab" stroke-width="1.5"/>
+            <!-- Tutup/sumbat leher flask -->
+            <rect x="221" y="130" width="18" height="8" rx="3" fill="#555" stroke="#888" stroke-width="1"/>
+
+            <!-- ══ KONDENSOR (kanan atas) ══ -->
+            <!-- Tabung luar kondensor -->
+            <rect x="338" y="40" width="22" height="130" rx="8" fill="rgba(180,220,255,0.1)" stroke="#7ab" stroke-width="1.8"/>
+            <!-- Air di dalam kondensor -->
+            <rect id="ld-cond-water" x="341" y="43" width="16" height="124" rx="6" fill="url(#condWaterGrad)" opacity="0"/>
+            <!-- Spiral kondensor (coil) -->
+            <path d="M343 55 Q349 60 355 55 Q361 50 355 60 Q349 70 343 65 Q337 60 343 70 Q349 80 355 75 Q361 70 355 80 Q349 90 343 85 Q337 80 343 90 Q349 100 355 95 Q361 90 355 100 Q349 110 343 105 Q337 100 343 110 Q349 120 355 115 Q361 110 355 120 Q349 130 343 125 Q337 120 343 130 Q349 140 355 135 Q349 148 349 155"
+                  fill="none" stroke="rgba(0,229,255,0.5)" stroke-width="2.5" stroke-linecap="round" id="ld-coil"/>
+            <!-- Water Outlet (atas kanan) -->
+            <rect x="358" y="42" width="30" height="8" rx="4" fill="#4fc3f7" stroke="#0288d1" stroke-width="1.2"/>
+            <text x="392" y="50" font-size="9" fill="#00e5ff" font-family="Segoe UI,sans-serif" font-weight="600">Water Outlet</text>
+            <!-- Water Inlet (bawah kanan) -->
+            <rect x="358" y="158" width="30" height="8" rx="4" fill="#2196f3" stroke="#0d47a1" stroke-width="1.2"/>
+            <text x="392" y="167" font-size="9" fill="#00e5ff" font-family="Segoe UI,sans-serif" font-weight="600">Water Inlet</text>
+            <!-- Pipa kondensor ke flask -->
+            <path d="M349 168 Q320 180 238 144" fill="none" stroke="#7ab" stroke-width="2.5" stroke-linecap="round"/>
+
+            <!-- ══ LABEL DIAGRAM ══ -->
+            <g font-family="Segoe UI,sans-serif" font-size="9.5" fill="#9a86b8">
+              <!-- Stirrer label -->
+              <line x1="58" y1="41" x2="30" y2="41" stroke="#00e5ff" stroke-width="0.8" opacity="0.6"/>
+              <text x="4" y="44" fill="#00e5ff" font-weight="700">Stirrer</text>
+              <!-- Stand label -->
+              <line x1="88" y1="140" x2="60" y2="140" stroke="#9a86b8" stroke-width="0.8" opacity="0.6"/>
+              <text x="4" y="143">Stand</text>
+              <!-- Thermometer label -->
+              <line x1="160" y1="192" x2="130" y2="192" stroke="#9a86b8" stroke-width="0.8" opacity="0.6"/>
+              <text x="4" y="195">Thermo-</text>
+              <text x="4" y="206">meter</text>
+              <!-- Oil bath label -->
+              <line x1="122" y1="272" x2="80" y2="272" stroke="#9a86b8" stroke-width="0.8" opacity="0.6"/>
+              <text x="4" y="275">Oil Bath</text>
+              <!-- Outlet label -->
+              <text x="206" y="344" text-anchor="middle" fill="#888" font-size="9">Outlet</text>
+              <!-- Flask label -->
+              <text x="230" y="295" text-anchor="middle" fill="rgba(0,229,255,0.4)" font-size="8">Flask</text>
+              <!-- Kondensor label -->
+              <text x="349" y="32" text-anchor="middle" fill="#9a86b8" font-size="9">Kondensor</text>
+            </g>
+
+            <!-- ══ TEMP BADGE ══ -->
+            <rect id="ld-temp-bg" x="134" y="258" width="52" height="18" rx="6" fill="rgba(255,124,42,0.15)" stroke="rgba(255,124,42,0.4)" stroke-width="1"/>
+            <text id="ld-temp-text" x="160" y="271" text-anchor="middle" font-size="10" font-weight="800" fill="#ff7c2a" font-family="Segoe UI,sans-serif">– °C</text>
+
+            <!-- ══ STEAM dari leher flask ══ -->
+            <g id="ld-steam" opacity="0">
+              <ellipse cx="228" cy="126" rx="4" ry="6" fill="rgba(255,255,255,0.2)" transform="translate(0,0)">
+                <animateTransform attributeName="transform" type="translate" values="0,0;-4,-14" dur="1.4s" repeatCount="indefinite"/>
+                <animate attributeName="opacity" values="0.6;0" dur="1.4s" repeatCount="indefinite"/>
+              </ellipse>
+              <ellipse cx="236" cy="124" rx="3" ry="5" fill="rgba(255,255,255,0.15)">
+                <animateTransform attributeName="transform" type="translate" values="0,0;4,-12" dur="1.8s" begin="0.5s" repeatCount="indefinite"/>
+                <animate attributeName="opacity" values="0.5;0" dur="1.8s" begin="0.5s" repeatCount="indefinite"/>
+              </ellipse>
+            </g>
+
+          </svg>
+
+          <!-- Label fase di bawah SVG -->
+          <div class="labdiag-legend">
+            <span class="ld-leg"><span class="ld-dot" style="background:#ff7c2a"></span>Oil Bath</span>
+            <span class="ld-leg"><span class="ld-dot" style="background:#ffd700"></span>Cairan Reaksi</span>
+            <span class="ld-leg"><span class="ld-dot" style="background:#ff2d78"></span>Stirrer Bar</span>
+            <span class="ld-leg"><span class="ld-dot" style="background:#4fc3f7"></span>Air Kondensor</span>
+          </div>
+        </div>
+
+        <div class="lab-table" style="display:none">
+          <!-- hidden: ID lama tetap ada agar JS tidak error -->
+          <div style="display:none">
+            <div id="t2-wb-water"></div>
+            <div id="t2-steam"></div>
+            <div id="t2-temp-badge"></div>
+            <div id="t2-hp-spin"></div>
+            <div id="t2-hp-led"></div>
+            <div id="t2-hp-surface"></div>
+            <div id="t2-sep-funnel"></div>
+            <svg><rect id="t2-spf-glycerol"/><rect id="t2-spf-biodiesel"/><rect id="t2-flask-liquid"/><rect id="t2-flask-thermo"/><rect id="t2-stirrer"/><g id="t2-flask-bubbles"></g></svg>
+            <div id="t2-thermo-fill"></div>
+            <span id="t2-thermo-val"></span>
+          </div>
+        </div>
+
+        <div class="reactor-info" style="margin-top:12px;width:100%">
+          <div class="progress-wrap">
+            <label>Progress Transesterifikasi</label>
+            <div class="progress-bar-bg"><div class="progress-bar-fill" id="t2-progress"></div></div>
+            <span id="t2-progress-pct">0%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel kanan: hasil tahap 2 -->
+      <div class="sim-panel">
+        <h3 class="sim-panel-title">📊 Hasil Transesterifikasi</h3>
+        <div id="t2-results" class="sim-results-idle">
+          <p class="sim-hint">Jalankan transesterifikasi untuk melihat hasil.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ PEMURNIAN ══════════ -->
+<section id="pemurnian" class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-badge">🧼 Pemurnian</span>
+      <h2>Pemurnian <span class="accent">Biodiesel</span></h2>
+      <p>Pencucian biodiesel dengan air hangat 50°C hingga pH 7, lalu pengeringan 100–130°C untuk menghilangkan sisa air, dilanjutkan filtrasi.</p>
+    </div>
+
+    <div class="prosedur-strip">
+      <div class="ps-step"><span class="ps-num">1</span><span>Cuci air hangat 50°C</span></div>
+      <div class="ps-arr">→</div>
+      <div class="ps-step"><span class="ps-num">2</span><span>Cek pH hingga 7</span></div>
+      <div class="ps-arr">→</div>
+      <div class="ps-step"><span class="ps-num">3</span><span>Keringkan 100–130°C</span></div>
+      <div class="ps-arr">→</div>
+      <div class="ps-step"><span class="ps-num">4</span><span>Saring &amp; uji SNI</span></div>
+    </div>
+
+    <div class="sim-layout">
+      <!-- Panel kiri: input pemurnian -->
+      <div class="sim-panel">
+        <h3 class="sim-panel-title">⚙️ Parameter Pemurnian</h3>
+        <div class="sim-field">
+          <label>Volume Biodiesel Mentah (mL)</label>
+          <input type="number" id="pm-vol" class="sim-input-num" min="10" max="500" value="80"/>
+        </div>
+        <div class="sim-field">
+          <label>Jumlah Pencucian (kali)</label>
+          <input type="range" id="pm-wash" min="1" max="6" value="3" step="1"/>
+          <span class="sim-val" id="pm-wash-val">3×</span>
+        </div>
+        <div class="sim-field">
+          <label>Suhu Air Pencuci (°C) — optimal 50°C</label>
+          <input type="range" id="pm-wash-temp" min="30" max="70" value="50" step="5"/>
+          <span class="sim-val" id="pm-wash-temp-val">50°C</span>
+        </div>
+        <div class="sim-field">
+          <label>Suhu Pengeringan</label>
+          <select id="pm-dry" class="sim-select">
+            <option value="130c" selected>🔥 130°C / 10 menit (Standar Komersial)</option>
+            <option value="100c">🌡️ 100°C (Standar Lab SMK)</option>
+            <option value="na2so4">🧂 Na₂SO₄ Anhidrat</option>
+            <option value="vakum">💨 Evaporasi Vakum</option>
+          </select>
+        </div>
+        <div class="sim-info-box">
+          <p>🧴 Alat: Corong Pisah · Beaker Glass · Kertas Lakmus · Termometer · Kertas Saring</p>
+        </div>
+        <div class="s2-prev-result">
+          <span class="s2-prev-label">Status Tahap 2</span>
+          <span class="s2-prev-value" id="pm-prev-val">Belum dijalankan</span>
+        </div>
+        <button class="btn btn-primary btn-full" id="pm-run-btn">▶ Jalankan Pemurnian</button>
+        <button class="btn btn-outline btn-full" id="pm-reset-btn" style="margin-top:10px">↺ Reset</button>
+      </div>
+
+      <!-- Panel tengah: visual pemurnian -->
+      <div class="sim-reactor lab-scene" id="pm-lab-scene">
+        <div class="lab-phase-label" id="pm-label">🧼 Siap — Pemurnian</div>
+        <div class="lab-table">
+
+          <!-- Corong pisah pemurnian -->
+          <div class="lab-item sep-funnel-lab">
+            <svg class="spf-svg" viewBox="0 0 60 130" xmlns="http://www.w3.org/2000/svg">
+              <ellipse cx="30" cy="8" rx="18" ry="5" fill="#b0d0ea" stroke="#7ab" stroke-width="1.5"/>
+              <path d="M12 8 Q8 50 15 80 L20 110 Q22 120 30 120 Q38 120 40 110 L45 80 Q52 50 48 8 Z" fill="url(#pmSpfGrad)" stroke="#7ab" stroke-width="1.5"/>
+              <clipPath id="pmSpfClip"><path d="M12 8 Q8 50 15 80 L20 110 Q22 120 30 120 Q38 120 40 110 L45 80 Q52 50 48 8 Z"/></clipPath>
+              <rect id="pm-spf-water" x="8" y="120" width="44" height="0" fill="#4fc3f7" fill-opacity="0.7" clip-path="url(#pmSpfClip)"/>
+              <rect id="pm-spf-biodiesel" x="8" y="120" width="44" height="0" fill="#FFD700" fill-opacity="0.75" clip-path="url(#pmSpfClip)"/>
+              <rect x="26" y="118" width="8" height="6" rx="2" fill="#888"/>
+              <rect x="28" y="122" width="4" height="8" rx="2" fill="#aaa"/>
+              <defs>
+                <linearGradient id="pmSpfGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#d8eeff" stop-opacity="0.5"/>
+                  <stop offset="100%" stop-color="#aaccee" stop-opacity="0.3"/>
+                </linearGradient>
+              </defs>
+            </svg>
+            <div class="spf-label">Corong Pisah</div>
+          </div>
+
+          <!-- Beaker pencuci -->
+          <div class="lab-item">
+            <svg class="beaker-svg" viewBox="0 0 70 100" xmlns="http://www.w3.org/2000/svg">
+              <path d="M15 10 L15 75 Q15 90 35 90 Q55 90 55 75 L55 10 Z" fill="rgba(180,220,255,0.12)" stroke="#7ab" stroke-width="1.8"/>
+              <path d="M15 10 L10 4" stroke="#7ab" stroke-width="2" stroke-linecap="round"/>
+              <clipPath id="pmBeakerClip"><path d="M15 10 L15 75 Q15 90 35 90 Q55 90 55 75 L55 10 Z"/></clipPath>
+              <rect id="pm-beaker-water" x="15" y="90" width="40" height="0" fill="#4fc3f7" fill-opacity="0.6" clip-path="url(#pmBeakerClip)"/>
+              <g id="pm-beaker-steam"></g>
+            </svg>
+            <div class="beaker-label-txt">Air Hangat 50°C</div>
+          </div>
+
+          <!-- pH indicator -->
+          <div class="lab-item">
+            <div class="ph-indicator" id="pm-ph-indicator">
+              <div class="ph-strip" id="pm-ph-strip"></div>
+              <div class="ph-val" id="pm-ph-val">?</div>
+            </div>
+            <div class="thermo-name">pH Meter</div>
+          </div>
+
+          <!-- Termometer pemurnian -->
+          <div class="lab-item thermo-lab">
+            <div class="thermo-wrap">
+              <div class="thermo-bar" style="position:relative">
+                <div class="thermo-fill" id="pm-thermo-fill"></div>
+              </div>
+            </div>
+            <span class="thermo-val" id="pm-thermo-val">–</span>
+            <div class="thermo-name">Termometer</div>
+          </div>
+
+        </div>
+
+        <div class="reactor-info" style="margin-top:12px;width:100%">
+          <div class="progress-wrap">
+            <label>Progress Pemurnian</label>
+            <div class="progress-bar-bg"><div class="progress-bar-fill" id="pm-progress"></div></div>
+            <span id="pm-progress-pct">0%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel kanan: hasil pemurnian -->
+      <div class="sim-panel">
+        <h3 class="sim-panel-title">📊 Hasil Pemurnian</h3>
+        <div id="pm-results" class="sim-results-idle">
+          <p class="sim-hint">Jalankan pemurnian untuk melihat hasil.</p>
+        </div>
+        <!-- Perbandingan -->
+        <div id="pm-comparison" style="display:none;margin-top:16px">
+          <h4 style="color:var(--cyan);font-size:0.85rem;margin-bottom:10px">📈 Perbandingan Tahap 2 vs Murni</h4>
+          <div class="comp-grid" id="pm-comp-grid"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ DAFTAR ALAT ══════════ -->
+<section id="alat" class="section section-dark">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-badge">🔬 Alat Lab</span>
+      <h2>Daftar Lengkap <span class="accent">Alat &amp; Fungsi</span></h2>
+      <p>Semua peralatan yang dibutuhkan dari Tahap 1 hingga Pemurnian.</p>
+    </div>
+    <div class="alat-grid">
+      <div class="alat-card" data-aos><div class="alat-icon">⚖️</div><h4>Timbangan Analitik</h4><p>Menimbang KOH, H₂SO₄, dan bahan kimia lain dengan akurasi tinggi (0,0001 g).</p><span class="alat-tag">Tahap 1 &amp; 2</span></div>
+      <div class="alat-card" data-aos><div class="alat-icon">🔄</div><h4>Magnetic Stirrer + Hot Plate</h4><p>Mengaduk campuran secara konstan dan memanaskan reaksi secara merata dan aman.</p><span class="alat-tag">Tahap 1 &amp; 2</span></div>
+      <div class="alat-card" data-aos><div class="alat-icon">🌡️</div><h4>Termometer (0–150°C)</h4><p>Memantau suhu reaksi agar tepat pada nilai optimal selama proses berlangsung.</p><span class="alat-tag">Semua Tahap</span></div>
+      <div class="alat-card" data-aos><div class="alat-icon">🫧</div><h4>Corong Pisah (Sep. Funnel)</h4><p>Memisahkan biodiesel (lapisan atas) dari gliserol atau air pencuci (lapisan bawah).</p><span class="alat-tag">Tahap 2 &amp; Pemurnian</span></div>
+      <div class="alat-card" data-aos><div class="alat-icon">🫙</div><h4>Labu Leher Tiga (500 mL)</h4><p>Wadah reaksi utama Tahap 2 — muat termometer, kondensor, dan saluran reaktan.</p><span class="alat-tag">Tahap 2</span></div>
+      <div class="alat-card" data-aos><div class="alat-icon">🌬️</div><h4>Kondensor (Pendingin Balik)</h4><p>Mencegah metanol menguap selama pemanasan reaksi transesterifikasi.</p><span class="alat-tag">Tahap 2</span></div>
+      <div class="alat-card" data-aos><div class="alat-icon">💧</div><h4>Water Bath (Penangas Air)</h4><p>Memanaskan labu secara merata dan aman — tidak ada api langsung ke labu.</p><span class="alat-tag">Tahap 2</span></div>
+      <div class="alat-card" data-aos><div class="alat-icon">🧪</div><h4>Beaker Glass &amp; Gelas Ukur</h4><p>Menampung, mengukur volume bahan kimia dengan presisi sebelum direaksikan.</p><span class="alat-tag">Semua Tahap</span></div>
+      <div class="alat-card" data-aos><div class="alat-icon">🧫</div><h4>Kertas Saring &amp; Corong</h4><p>Menyaring kotoran dari minyak jelantah (Tahap 1) dan partikel akhir biodiesel.</p><span class="alat-tag">Tahap 1 &amp; Pemurnian</span></div>
+      <div class="alat-card" data-aos><div class="alat-icon">🧪</div><h4>Kertas Lakmus / pH Meter</h4><p>Mengecek pH air cucian saat pemurnian — target pH 7 (netral).</p><span class="alat-tag">Pemurnian</span></div>
+      <div class="alat-card" data-aos><div class="alat-icon">🗜️</div><h4>Statif &amp; Klem</h4><p>Menyangga corong pisah secara tegak agar lapisan terpisah sempurna.</p><span class="alat-tag">Tahap 2 &amp; Pemurnian</span></div>
+      <div class="alat-card" data-aos><div class="alat-icon">🍶</div><h4>Botol Penyimpan Gelap</h4><p>Menyimpan biodiesel jadi agar tidak teroksidasi oleh cahaya.</p><span class="alat-tag">Akhir</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ KUIS ══════════ -->
+<section id="kuis" class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-badge">❓ Kuis</span>
+      <h2>Uji Pemahamanmu!</h2>
+      <p>7 soal pilihan ganda tentang proses pembuatan biodiesel dua tahap.</p>
+    </div>
+    <div class="quiz-container" id="quiz-container"></div>
+    <div id="quiz-result" class="quiz-result hidden"></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand"><span class="nav-icon">🧪</span><strong>Lab Maya PIPAS</strong></div>
+    <p class="footer-desc">Laboratorium Virtual Pembuatan Biodiesel — Esterifikasi &amp; Transesterifikasi<br>Media pembelajaran interaktif untuk SMK.</p>
+    <p class="footer-copy">© 2026 Lab Maya PIPAS · Dibuat dengan 💜 untuk Kimia Hijau &amp; K3</p>
+  </div>
+</footer>
+
+<script src="/js/app.js"></script>
+</body>
+</html>
